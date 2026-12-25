@@ -3,26 +3,134 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Myriam Haouel - TP Programmation Web</title>
+    <title>L'Atelier Méditerranéen - Restaurant</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <header>
-        <h1>Myriam Haouel</h1>
-        <p>Filière : L2 Business Computing – Spécialité E-Business (ESEN La Manouba)</p>
+    <header class="site-header">
+        <div class="nav-container">
+            <a href="#accueil" class="logo">L'Atelier Méditerranéen</a>
+
+            <button id="menu-toggle" class="hamburger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+
+            <nav id="nav-menu" class="main-nav" aria-label="Navigation principale">
+                <ul>
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#carte">Carte des plats</a></li>
+                    <li><a href="#apropos">À propos</a></li>
+                    <li><a href="#reservation">Réservation</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
     <main>
-        <section>
-            <h2>Mes projets réalisés</h2>
-            <ul>
-                <li><a href="cv-portfolio/">Projet 1 : CV / Portfolio personnel</a></li>
-                <li><a href="restaurant/">Projet 2 : Site d'un restaurant (L'Atelier Méditerranéen)</a></li>
-            </ul>
+        <section id="accueil" class="hero">
+            <div class="hero-content">
+                <h1>Saveurs Authentiques de la Méditerranée</h1>
+                <p>Une cuisine généreuse préparée chaque jour avec des produits frais et locaux.</p>
+                <a href="#reservation" class="btn-primary">Réserver une table</a>
+            </div>
+        </section>
+
+        <section id="carte" class="section-block">
+            <h2>Carte des plats</h2>
+            <div class="menu-grid">
+                <article class="dish-card">
+                    <img src="images/plat1.jpg" alt="Pâtes aux fruits de mer fraîches">
+                    <div class="dish-info">
+                        <h3>Pâtes aux Fruits de Mer</h3>
+                        <p>Tagliatelles fraîches, crevettes, calamars et sauce tomate épicée à l'ail.</p>
+                        <p class="price">38 DT</p>
+                    </div>
+                </article>
+
+                <article class="dish-card">
+                    <img src="images/plat2.jpg" alt="Daurade grillée accompagnée de légumes de saison">
+                    <div class="dish-info">
+                        <h3>Daurade Grillée</h3>
+                        <p>Filet de daurade royale rôti au citron, herbes fraîches et légumes grillés.</p>
+                        <p class="price">42 DT</p>
+                    </div>
+                </article>
+
+                <article class="dish-card">
+                    <img src="images/plat3.jpg" alt="Salade méditerranéenne au fromage frais et olives">
+                    <div class="dish-info">
+                        <h3>Salade Méditerranéenne</h3>
+                        <p>Tomates cerises, concombre, olives noires, fromage frais et vinaigrette à l'huile d'olive.</p>
+                        <p class="price">24 DT</p>
+                    </div>
+                </article>
+
+                <article class="dish-card">
+                    <img src="images/plat4.jpg" alt="Fondant au chocolat servi avec une boule de glace vanille">
+                    <div class="dish-info">
+                        <h3>Fondant au Chocolat</h3>
+                        <p>Cœur coulant au chocolat noir intense, accompagné d'une glace à la vanille.</p>
+                        <p class="price">18 DT</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="apropos" class="section-block about-section">
+            <h2>À propos</h2>
+            <div class="about-content">
+                <p>
+                    Situé au cœur de la côte méditerranéenne, <strong>L'Atelier Méditerranéen</strong> revisite les grands classiques de la région dans une ambiance chaleureuse et conviviale. Notre équipe sélectionne quotidiennement des produits frais auprès de producteurs locaux pour offrir une expérience culinaire simple, sincère et savoureuse.
+                </p>
+            </div>
+        </section>
+
+        <section id="reservation" class="section-block">
+            <h2>Réservation &amp; Contact</h2>
+            <form id="reservation-form" class="reservation-form" novalidate>
+                <div class="form-group">
+                    <label for="nom">Nom complet</label>
+                    <input type="text" id="nom" name="nom" placeholder="Votre nom" required>
+                    <span class="error-msg" id="error-nom"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Date de réservation</label>
+                    <input type="date" id="date" name="date" required>
+                    <span class="error-msg" id="error-date"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="personnes">Nombre de personnes</label>
+                    <input type="number" id="personnes" name="personnes" min="1" max="20" placeholder="Ex : 2" required>
+                    <span class="error-msg" id="error-personnes"></span>
+                </div>
+
+                <button type="submit" class="btn-primary">Confirmer la réservation</button>
+                <p id="form-success" class="success-msg" aria-live="polite"></p>
+            </form>
         </section>
     </main>
 
-    <footer>
-        <p>Année universitaire 2026–2027</p>
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div>
+                <h3>Horaires d'ouverture</h3>
+                <p>Lundi – Vendredi : 12h00 – 23h00</p>
+                <p>Samedi – Dimanche : 11h30 – 00h00</p>
+            </div>
+            <div>
+                <h3>Coordonnées</h3>
+                <p>Avenue de la Corniche, Hammamet, Tunisie</p>
+                <p>Tél : +216 72 000 000</p>
+                <p>Email : contact@atelier-mediterraneen.tn</p>
+            </div>
+        </div>
+        <p class="copyright">&copy; 2026 L'Atelier Méditerranéen – Tous droits réservés</p>
     </footer>
+
+    <script src="js/script.js"></script>
 </body>
 </html>
