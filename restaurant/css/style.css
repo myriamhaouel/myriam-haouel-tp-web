@@ -1,0 +1,326 @@
+/* Variables de couleurs */
+:root {
+    --bg-color: #faf7f2;
+    --surface-color: #ffffff;
+    --text-color: #2c2420;
+    --muted-color: #61554e;
+    --accent-color: #9e472a;
+    --accent-hover: #7c351e;
+    --dark-bg: #261d18;
+    --light-text: #ffffff;
+    --border-color: #e4dad0;
+    --error-color: #b00020;
+    --success-color: #1b6b3a;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* En-tête & Navigation */
+.site-header {
+    background-color: var(--dark-bg);
+    color: var(--light-text);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    color: var(--light-text);
+    text-decoration: none;
+    font-size: 1.35rem;
+    font-weight: bold;
+}
+
+/* Bouton Hamburger (mobile) */
+.hamburger {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 28px;
+    height: 20px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.hamburger .bar {
+    height: 3px;
+    width: 100%;
+    background-color: var(--light-text);
+    border-radius: 2px;
+}
+
+/* Menu mobile fermé par défaut */
+.main-nav {
+    display: none;
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.main-nav.active {
+    display: block;
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.main-nav a {
+    color: var(--light-text);
+    text-decoration: none;
+    padding: 0.4rem 0.8rem;
+    border-radius: 4px;
+    display: block;
+    transition: background-color 0.3s ease;
+}
+
+.main-nav a:hover {
+    background-color: var(--accent-color);
+}
+
+/* Section Hero */
+.hero {
+    background-color: var(--dark-bg);
+    color: var(--light-text);
+    text-align: center;
+    padding: 5rem 1.5rem;
+}
+
+.hero-content {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.hero h1 {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    color: #e9dfd7;
+}
+
+.btn-primary {
+    display: inline-block;
+    background-color: var(--accent-color);
+    color: var(--light-text);
+    text-decoration: none;
+    border: none;
+    padding: 0.8rem 1.6rem;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-2px);
+}
+
+/* Sections générales */
+.section-block {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem;
+    scroll-margin-top: 5rem;
+}
+
+.section-block h2 {
+    text-align: center;
+    font-size: 1.85rem;
+    color: var(--accent-color);
+    margin-bottom: 2rem;
+}
+
+/* Grille de la carte des plats */
+.menu-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.dish-card {
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dish-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+}
+
+.dish-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.dish-info {
+    padding: 1.25rem;
+}
+
+.dish-info h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.dish-info p {
+    color: var(--muted-color);
+    margin-bottom: 0.75rem;
+}
+
+.dish-info .price {
+    color: var(--accent-color);
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-bottom: 0;
+}
+
+/* À propos */
+.about-section {
+    background-color: var(--surface-color);
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    max-width: 100%;
+}
+
+.about-content {
+    max-width: 750px;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 1.05rem;
+    color: var(--muted-color);
+}
+
+/* Formulaire de réservation */
+.reservation-form {
+    max-width: 550px;
+    margin: 0 auto;
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 2rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1.2rem;
+}
+
+.form-group label {
+    font-weight: bold;
+    margin-bottom: 0.4rem;
+}
+
+.form-group input {
+    padding: 0.7rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 1rem;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+.error-msg {
+    color: var(--error-color);
+    font-size: 0.85rem;
+    margin-top: 0.25rem;
+    min-height: 1rem;
+}
+
+.success-msg {
+    color: var(--success-color);
+    font-weight: bold;
+    margin-top: 1rem;
+}
+
+/* Pied de page */
+.site-footer {
+    background-color: var(--dark-bg);
+    color: var(--light-text);
+    padding: 2.5rem 1.5rem 1.5rem;
+    text-align: center;
+}
+
+.footer-grid {
+    max-width: 900px;
+    margin: 0 auto 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.footer-grid h3 {
+    color: #f0c2b0;
+    margin-bottom: 0.5rem;
+}
+
+.copyright {
+    font-size: 0.85rem;
+    color: #cbbcb2;
+    border-top: 1px solid #44352d;
+    padding-top: 1rem;
+}
+
+/* Media Queries - Tablette et Ordinateur */
+@media (min-width: 768px) {
+    .hamburger {
+        display: none;
+    }
+
+    .main-nav {
+        display: block;
+        width: auto;
+        margin-top: 0;
+    }
+
+    .main-nav ul {
+        flex-direction: row;
+        gap: 1rem;
+    }
+
+    .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
