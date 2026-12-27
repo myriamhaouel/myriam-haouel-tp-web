@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convertisseur d'unités et de devises - Myriam Haouel</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="app-header">
+        <h1>Convertisseur Multi-Unités</h1>
+        <p>Longueur, masse, température et devises en temps réel</p>
+    </header>
+
+    <main class="app-container">
+        <section class="converter-card" aria-label="Convertisseur">
+            <div class="category-tabs" role="tablist" aria-label="Catégories de conversion">
+                <button type="button" class="tab-btn active" data-category="longueur" role="tab" aria-selected="true">Longueur</button>
+                <button type="button" class="tab-btn" data-category="masse" role="tab" aria-selected="false">Masse</button>
+                <button type="button" class="tab-btn" data-category="temperature" role="tab" aria-selected="false">Température</button>
+                <button type="button" class="tab-btn" data-category="devises" role="tab" aria-selected="false">Devises</button>
+            </div>
+
+            <form id="converter-form" class="converter-form" novalidate>
+                <div class="form-group">
+                    <label for="input-value">Valeur à convertir</label>
+                    <input
+                        type="text"
+                        id="input-value"
+                        name="value"
+                        inputmode="decimal"
+                        placeholder="Ex : 100"
+                        autocomplete="off"
+                    >
+                </div>
+
+                <div class="units-row">
+                    <div class="form-group">
+                        <label for="from-unit">Unité de départ</label>
+                        <select id="from-unit" name="from"></select>
+                    </div>
+
+                    <button type="button" id="swap-btn" class="swap-btn" aria-label="Inverser les deux unités" title="Inverser les unités">
+                        &#8644;
+                    </button>
+
+                    <div class="form-group">
+                        <label for="to-unit">Unité d'arrivée</label>
+                        <select id="to-unit" name="to"></select>
+                    </div>
+                </div>
+            </form>
+
+            <p id="error-msg" class="error-msg" aria-live="polite"></p>
+
+            <div class="result-box" aria-live="polite">
+                <p class="result-label">Résultat</p>
+                <p id="result-output" class="result-output">—</p>
+            </div>
+
+            <p id="rate-note" class="rate-note"></p>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>&copy; 2026 Myriam Haouel – ESEN La Manouba</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
