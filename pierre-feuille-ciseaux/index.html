@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeu Pierre–Feuille–Ciseaux - Myriam Haouel</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="app-header">
+        <h1>Pierre – Feuille – Ciseaux</h1>
+        <p>Premier à 5 points remporte la partie !</p>
+    </header>
+
+    <main class="app-container">
+        <section class="game-card" aria-label="Zone de jeu">
+            <div class="scoreboard">
+                <div class="score-box">
+                    <span class="score-label">Vous</span>
+                    <span id="player-score" class="score-value">0</span>
+                </div>
+                <div class="score-box">
+                    <span class="score-label">Ordinateur</span>
+                    <span id="computer-score" class="score-value">0</span>
+                </div>
+            </div>
+
+            <div class="choices" role="group" aria-label="Choisir pierre, feuille ou ciseaux">
+                <button type="button" class="choice-btn" data-choice="pierre">
+                    <span class="choice-icon" aria-hidden="true">&#9994;</span>
+                    <span>Pierre</span>
+                </button>
+                <button type="button" class="choice-btn" data-choice="feuille">
+                    <span class="choice-icon" aria-hidden="true">&#9995;</span>
+                    <span>Feuille</span>
+                </button>
+                <button type="button" class="choice-btn" data-choice="ciseaux">
+                    <span class="choice-icon" aria-hidden="true">&#9996;</span>
+                    <span>Ciseaux</span>
+                </button>
+            </div>
+
+            <div id="result-area" class="result-area" aria-live="polite">
+                <p id="choices-display" class="choices-display">Faites votre choix pour commencer !</p>
+                <p id="round-result" class="round-result"></p>
+            </div>
+
+            <div class="actions">
+                <button type="button" id="reset-btn" class="reset-btn">Rejouer / Réinitialiser</button>
+            </div>
+
+            <section class="history-section" aria-label="Historique des manches">
+                <h2>Historique des manches</h2>
+                <ul id="history-list" class="history-list"></ul>
+                <p id="empty-history" class="empty-history">Aucune manche jouée pour le moment.</p>
+            </section>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>&copy; 2026 Myriam Haouel – ESEN La Manouba</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
