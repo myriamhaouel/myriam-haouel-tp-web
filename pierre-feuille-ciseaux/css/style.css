@@ -1,0 +1,267 @@
+/* Variables de couleurs */
+:root {
+    --bg-color: #f3f5f8;
+    --surface-color: #ffffff;
+    --text-color: #222831;
+    --muted-color: #5f6b7a;
+    --accent-color: #4a5c9e;
+    --accent-hover: #36457a;
+    --win-color: #1b6b3a;
+    --lose-color: #b00020;
+    --draw-color: #9a6700;
+    --border-color: #d8dee6;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* En-tête */
+.app-header {
+    background-color: var(--accent-color);
+    color: #ffffff;
+    text-align: center;
+    padding: 2rem 1rem;
+}
+
+.app-header h1 {
+    font-size: 2rem;
+    margin-bottom: 0.3rem;
+}
+
+/* Conteneur principal */
+.app-container {
+    flex: 1;
+    width: 100%;
+    max-width: 700px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.game-card {
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.75rem;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+/* Tableau des scores */
+.scoreboard {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+}
+
+.score-box {
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 1rem;
+    text-align: center;
+}
+
+.score-label {
+    display: block;
+    font-size: 0.95rem;
+    color: var(--muted-color);
+    font-weight: bold;
+    margin-bottom: 0.25rem;
+}
+
+.score-value {
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: var(--accent-color);
+}
+
+/* Boutons de choix */
+.choices {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.9rem;
+    margin-bottom: 1.75rem;
+}
+
+.choice-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 1.1rem 0.6rem;
+    background-color: var(--surface-color);
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: var(--text-color);
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.choice-btn:hover:not(:disabled) {
+    transform: translateY(-4px) scale(1.03);
+    border-color: var(--accent-color);
+    background-color: #eef1fa;
+}
+
+.choice-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.choice-icon {
+    font-size: 2.2rem;
+}
+
+/* Zone de résultat */
+.result-area {
+    text-align: center;
+    padding: 1.25rem;
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    margin-bottom: 1.25rem;
+    min-height: 92px;
+}
+
+.choices-display {
+    color: var(--muted-color);
+    font-size: 0.98rem;
+    margin-bottom: 0.4rem;
+}
+
+.round-result {
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+.round-result.win {
+    color: var(--win-color);
+}
+
+.round-result.lose {
+    color: var(--lose-color);
+}
+
+.round-result.draw {
+    color: var(--draw-color);
+}
+
+/* Animation CSS lors de l'affichage du résultat */
+@keyframes popIn {
+    0% {
+        transform: scale(0.92);
+        opacity: 0.5;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.animate-pop {
+    animation: popIn 0.25s ease-out;
+}
+
+/* Bouton réinitialiser */
+.actions {
+    text-align: center;
+    margin-bottom: 1.75rem;
+}
+
+.reset-btn {
+    background-color: var(--accent-color);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.reset-btn:hover {
+    background-color: var(--accent-hover);
+}
+
+/* Historique */
+.history-section {
+    border-top: 1px solid var(--border-color);
+    padding-top: 1.25rem;
+}
+
+.history-section h2 {
+    font-size: 1.15rem;
+    color: var(--accent-color);
+    margin-bottom: 0.75rem;
+}
+
+.history-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.55rem 0.8rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 0.92rem;
+    background-color: var(--bg-color);
+}
+
+.history-item .badge-win {
+    color: var(--win-color);
+    font-weight: bold;
+}
+
+.history-item .badge-lose {
+    color: var(--lose-color);
+    font-weight: bold;
+}
+
+.history-item .badge-draw {
+    color: var(--draw-color);
+    font-weight: bold;
+}
+
+.empty-history {
+    color: var(--muted-color);
+    font-size: 0.92rem;
+    text-align: center;
+    padding: 0.5rem 0;
+}
+
+.empty-history.hidden {
+    display: none;
+}
+
+/* Pied de page */
+.app-footer {
+    text-align: center;
+    padding: 1.25rem;
+    font-size: 0.9rem;
+    color: var(--muted-color);
+}
