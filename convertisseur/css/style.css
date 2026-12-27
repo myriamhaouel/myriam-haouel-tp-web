@@ -1,0 +1,211 @@
+/* Variables de couleurs */
+:root {
+    --bg-color: #f4f6f9;
+    --surface-color: #ffffff;
+    --text-color: #222831;
+    --muted-color: #5c6672;
+    --accent-color: #2b5f75;
+    --accent-hover: #1e4556;
+    --result-bg: #eef4f7;
+    --border-color: #d6dde5;
+    --error-color: #b00020;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* En-tête */
+.app-header {
+    background-color: var(--accent-color);
+    color: #ffffff;
+    text-align: center;
+    padding: 2rem 1rem;
+}
+
+.app-header h1 {
+    font-size: 2rem;
+    margin-bottom: 0.3rem;
+}
+
+/* Conteneur principal */
+.app-container {
+    flex: 1;
+    width: 100%;
+    max-width: 680px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.converter-card {
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.75rem;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+/* Onglets de catégories */
+.category-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.tab-btn {
+    padding: 0.65rem 0.8rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.tab-btn:hover {
+    background-color: #e3ebf0;
+}
+
+.tab-btn.active {
+    background-color: var(--accent-color);
+    color: #ffffff;
+    border-color: var(--accent-color);
+}
+
+/* Formulaire */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1.1rem;
+}
+
+.form-group label {
+    font-weight: bold;
+    margin-bottom: 0.4rem;
+    font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group select {
+    padding: 0.75rem 0.85rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    background-color: #ffffff;
+    color: var(--text-color);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: 2px solid var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+/* Ligne des unités + bouton inverser */
+.units-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: stretch;
+}
+
+.swap-btn {
+    align-self: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: none;
+    background-color: var(--accent-color);
+    color: #ffffff;
+    font-size: 1.35rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.swap-btn:hover {
+    background-color: var(--accent-hover);
+    transform: rotate(180deg);
+}
+
+/* Message d'erreur */
+.error-msg {
+    color: var(--error-color);
+    font-size: 0.9rem;
+    min-height: 1.3rem;
+    margin-top: 0.5rem;
+}
+
+/* Zone résultat */
+.result-box {
+    margin-top: 1rem;
+    background-color: var(--result-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 1.25rem;
+    text-align: center;
+}
+
+.result-label {
+    font-size: 0.9rem;
+    color: var(--muted-color);
+    margin-bottom: 0.35rem;
+}
+
+.result-output {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: var(--accent-color);
+    word-break: break-word;
+}
+
+.rate-note {
+    margin-top: 0.9rem;
+    font-size: 0.85rem;
+    color: var(--muted-color);
+    text-align: center;
+    min-height: 1.1rem;
+}
+
+/* Pied de page */
+.app-footer {
+    text-align: center;
+    padding: 1.25rem;
+    font-size: 0.9rem;
+    color: var(--muted-color);
+}
+
+/* Responsive : Tablette et Ordinateur */
+@media (min-width: 640px) {
+    .category-tabs {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .units-row {
+        flex-direction: row;
+        align-items: flex-end;
+    }
+
+    .units-row .form-group {
+        flex: 1;
+        margin-bottom: 0;
+    }
+
+    .swap-btn {
+        margin-bottom: 0.1rem;
+    }
+}
