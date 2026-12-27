@@ -1,0 +1,264 @@
+/* Variables de couleurs */
+:root {
+    --bg-color: #f4f6f8;
+    --surface-color: #ffffff;
+    --text-color: #24292e;
+    --muted-color: #6a737d;
+    --accent-color: #3f6a8a;
+    --accent-hover: #2f516a;
+    --danger-color: #b00020;
+    --danger-hover: #8a0019;
+    --border-color: #dce1e7;
+    --done-bg: #f1f5f8;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Accessibilité : libellé masqué visuellement mais lisible par les lecteurs d'écran */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+/* En-tête */
+.app-header {
+    background-color: var(--accent-color);
+    color: #ffffff;
+    text-align: center;
+    padding: 2rem 1rem;
+}
+
+.app-header h1 {
+    font-size: 2rem;
+    margin-bottom: 0.3rem;
+}
+
+/* Conteneur principal */
+.app-container {
+    flex: 1;
+    width: 100%;
+    max-width: 680px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.todo-card {
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+/* Formulaire d'ajout */
+.task-form {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.task-form input {
+    flex: 1;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.task-form input:focus {
+    outline: 2px solid var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+.btn-add {
+    background-color: var(--accent-color);
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 0.75rem 1.25rem;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-add:hover {
+    background-color: var(--accent-hover);
+}
+
+.error-msg {
+    color: var(--danger-color);
+    font-size: 0.88rem;
+    margin-top: 0.45rem;
+    min-height: 1.2rem;
+}
+
+/* Barre d'outils (compteur + filtres) */
+.toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 1rem;
+}
+
+.remaining-count {
+    font-size: 0.95rem;
+    font-weight: bold;
+    color: var(--accent-color);
+}
+
+.filters {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background-color: transparent;
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 0.35rem 0.8rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.filter-btn:hover {
+    background-color: #e9eff4;
+}
+
+.filter-btn.active {
+    background-color: var(--accent-color);
+    color: #ffffff;
+    border-color: var(--accent-color);
+}
+
+/* Liste des tâches */
+.task-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--surface-color);
+    transition: background-color 0.2s ease;
+}
+
+.task-item.completed {
+    background-color: var(--done-bg);
+}
+
+.task-left {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex: 1;
+    min-width: 0;
+}
+
+.task-checkbox {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: var(--accent-color);
+}
+
+.task-text {
+    word-break: break-word;
+    cursor: pointer;
+}
+
+.task-item.completed .task-text {
+    text-decoration: line-through;
+    color: var(--muted-color);
+}
+
+.task-actions {
+    display: flex;
+    gap: 0.45rem;
+}
+
+.btn-edit,
+.btn-delete {
+    border: none;
+    border-radius: 5px;
+    padding: 0.35rem 0.65rem;
+    font-size: 0.85rem;
+    cursor: pointer;
+    color: #ffffff;
+    transition: background-color 0.2s ease;
+}
+
+.btn-edit {
+    background-color: var(--accent-color);
+}
+
+.btn-edit:hover {
+    background-color: var(--accent-hover);
+}
+
+.btn-delete {
+    background-color: var(--danger-color);
+}
+
+.btn-delete:hover {
+    background-color: var(--danger-hover);
+}
+
+.empty-state {
+    text-align: center;
+    color: var(--muted-color);
+    padding: 1.25rem 0 0.25rem;
+    display: none;
+}
+
+.empty-state.visible {
+    display: block;
+}
+
+/* Pied de page */
+.app-footer {
+    text-align: center;
+    padding: 1.25rem;
+    font-size: 0.9rem;
+    color: var(--muted-color);
+}
+
+/* Responsive : Tablette et Ordinateur */
+@media (min-width: 600px) {
+    .toolbar {
+        flex-direction: row;
+        align-items: center;
+    }
+}
