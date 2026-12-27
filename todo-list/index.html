@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application To-Do List - Myriam Haouel</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="app-header">
+        <h1>Ma To-Do List</h1>
+        <p>Organisez vos tâches quotidiennes simplement</p>
+    </header>
+
+    <main class="app-container">
+        <section class="todo-card" aria-label="Gestion des tâches">
+            <form id="task-form" class="task-form" novalidate>
+                <label for="task-input" class="visually-hidden">Nouvelle tâche</label>
+                <input
+                    type="text"
+                    id="task-input"
+                    name="task"
+                    placeholder="Ajouter une nouvelle tâche..."
+                    autocomplete="off"
+                >
+                <button type="submit" class="btn-add">Ajouter</button>
+            </form>
+            <p id="error-msg" class="error-msg" aria-live="polite"></p>
+
+            <div class="toolbar">
+                <p id="remaining-count" class="remaining-count">0 tâche restante</p>
+                <div class="filters" role="group" aria-label="Filtrer les tâches">
+                    <button type="button" class="filter-btn active" data-filter="all">Toutes</button>
+                    <button type="button" class="filter-btn" data-filter="active">Actives</button>
+                    <button type="button" class="filter-btn" data-filter="completed">Terminées</button>
+                </div>
+            </div>
+
+            <ul id="task-list" class="task-list"></ul>
+            <p id="empty-state" class="empty-state">Aucune tâche pour le moment.</p>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>&copy; 2026 Myriam Haouel – ESEN La Manouba</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
