@@ -165,6 +165,11 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
+    // Empêcher le rechargement de la page avec la touche Entrée
+    document.getElementById("converter-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+    });
+
     // Inversion des unités
     swapBtn.addEventListener("click", () => {
         const temp = fromSelect.value;
